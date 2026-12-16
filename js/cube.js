@@ -63,6 +63,7 @@ export class Cube {
     key.position.set(-3, 5, 8);
     this.scene.add(key);
     this.group = new THREE.Group();
+    this.group.scale.setScalar(0.8); // cube size
     this.scene.add(this.group);
     this.build();
   }
