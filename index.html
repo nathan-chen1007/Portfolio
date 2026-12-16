@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nathan Chen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nathan Chen studies data science at the University of Waterloo and writes software, mostly in C and C++.">
+<meta property="og:title" content="Nathan Chen">
+<meta property="og:description" content="Data science at the University of Waterloo. Software, mostly in C and C++.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="me" href="#top">Nathan Chen</a>
+  <!-- Add href="resume.pdf" once the PDF is in this folder -->
+  <a aria-disabled="true">Resume</a>
+  <a href="https://github.com/nathan-chen1007">GitHub</a>
+  <a href="https://www.linkedin.com/in/nathanchen1007">LinkedIn</a>
+  <a href="mailto:chennathan1007@gmail.com">Email</a>
+</nav>
+<canvas id="cube" aria-hidden="true"></canvas>
+<main>
+<section id="top" class="hero" data-ink="light">
+  <h1 class="word"><span>Nathan</span> <span>Chen</span></h1>
+  <div class="detail">
+    <p>I study data science at Waterloo and write software, mostly in C and C++. In January I join Ascendance Foundry as a forward deployed engineer. I’m looking for a summer 2027 internship.</p>
+    <p class="hint">Scroll to solve the cube</p>
+  </div>
+</section>
+<section id="ciena" data-ink="light" style="--bg:#d4001c;--w:34">
+  <h2 class="word">Ciena</h2>
+  <div class="detail">
+    <p>Software engineering intern at Ciena, summer 2026. An earlier attempt to move a multi-threaded C++ service onto a new locking layer deadlocked and was rolled back. I mapped every lock path and got it through.</p>
+    <p>I also built a test runner that cut setup from 25 minutes to 2 for 15 engineers.</p>
+  </div>
+</section>
+<section id="portage" data-ink="light" style="--bg:#0a3fd6;--w:24">
+  <h2 class="word">Portage</h2>
+  <div class="detail">
+    <p>Portage tells small Canadian businesses where to export next, then drafts the paperwork and the first email to a buyer. It won AFHacks, first of 20 teams.</p>
+    <p>I ran the project and built the backend, scoring and API integrations. Oskar built the front end.</p>
+    <p class="links"><a href="https://youtu.be/y9kkX-867dw">Watch the demo</a><a href="https://github.com/nathan-chen1007/Portage">Read the code</a></p>
+  </div>
+</section>
+<section id="fair" data-ink="dark" style="--bg:#00b865;--w:29">
+  <h2 class="word">FAIR</h2>
+  <div class="detail">
+    <p>FAIR is a rolling average price engine in C. Each new price costs the same work however long the window is, so it runs about 400 times faster than recomputing a 1,000-bar window.</p>
+    <p>The cube’s white line is its algorithm running on a year of SPY.</p>
+    <p class="links"><a href="https://github.com/nathan-chen1007/FAIR">Read the code</a></p>
+  </div>
+</section>
+<section id="compiler" data-ink="dark" style="--bg:#ff6a13;--w:21">
+  <h2 class="word">Compiler</h2>
+  <div class="detail">
+    <p>My compiler takes a small typed language with closures all the way down to MIPS machine code. 14 passes, with its own scanner, parser, type checker and garbage collector.</p>
+    <p>It was coursework, so school policy means I can’t share the code. I can tell you how it works.</p>
+    <p class="links"><a href="mailto:chennathan1007@gmail.com?subject=Your%20compiler">Ask me about it</a></p>
+  </div>
+</section>
+<section id="watopoly" data-ink="dark" style="--bg:#ffd500;--w:21">
+  <h2 class="word">Watopoly</h2>
+  <div class="detail">
+    <p>Watopoly is Monopoly on the Waterloo campus, with auctions, trades, mortgages and bankruptcy. I wrote it with a partner in C++20.</p>
+    <p>Also coursework, so the code stays private for the same reason. Happy to talk through the design.</p>
+    <p class="links"><a href="mailto:chennathan1007@gmail.com?subject=Watopoly">Ask me about it</a></p>
+  </div>
+</section>
+<section id="offline" data-ink="dark" style="--bg:#f4f5f7;--w:27">
+  <h2 class="word"><span id="clock">5.56</span></h2>
+  <div class="detail">
+    <p>Seconds. That’s my fastest Rubik’s cube solve. I also play piano and guitar, and ran a vintage clothing business for three years that made $52,000 in sales.</p>
+    <p><button type="button" id="race">See how fast that is</button></p>
+  </div>
+</section>
+<section id="contact" data-ink="light" class="end">
+  <h2 class="word">Solved</h2>
+  <div class="detail">
+    <p>Want to know more about any of it?</p>
+    <p class="mail"><a href="mailto:chennathan1007@gmail.com">chennathan1007@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/nathan-chen1007">GitHub</a><a href="https://www.linkedin.com/in/nathanchen1007">LinkedIn</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
