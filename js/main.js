@@ -43,7 +43,8 @@ if (cube) {
   }
 
   const measure = () => {
-    const vh = innerHeight;
+    // The canvas height ignores the phone's address bar, so the cube holds still when it slides away
+    const vh = document.getElementById('cube').clientHeight;
     cube.resize(innerWidth, vh);
     let y = 0;
     sections.slice(0, 7).forEach((s, i) => {

@@ -13,19 +13,24 @@ nav a:hover{text-decoration:underline}
 nav .me{margin-right:auto;font-weight:700}
 
 /* The cube sits between the giant words and the text you read. */
-#cube{position:fixed;z-index:1;inset:0;width:100%;height:100%;pointer-events:none}
+#cube{position:fixed;z-index:1;top:0;left:0;width:100%;height:100svh;pointer-events:none}
 
 /* Every section fills one screen. --lock is how much scroll it holds for once it lines up. */
-section{display:grid;grid-template-columns:minmax(0,1fr);height:calc(100svh + var(--lock));--lock:13svh;background:var(--bg,#000)}
+section{display:grid;grid-template-columns:minmax(0,1fr);height:calc(100lvh + var(--lock));--lock:13svh;background:var(--bg,#000)}
+/* Phones: svh is the screen with the address bar showing, lvh with it hidden, dvh whichever it is now.
+   Pinning for exactly one dvh makes the words let go just as the next colour arrives.
+   The --bar padding keeps the text from shifting when the bar slides away. */
+.word,.detail{position:sticky;top:0;height:100dvh;--bar:calc(100dvh - 100svh)}
 .hero,.end{--lock:0svh}
-.word,.detail{position:sticky;top:0;height:100svh}
+.hero{height:100svh}
+.hero>.word,.hero>.detail{position:relative;height:100svh;--bar:0px}
 section[data-ink=light]{color:var(--light)}
 section[data-ink=dark]{color:var(--dark)}
 .word,.detail,section::after{grid-area:1/1}
 /* Keeps the nav readable as words pass under it. */
 section::after{content:"";position:sticky;top:0;height:62px;background:inherit}
 .word{padding:70px clamp(14px,2.6vw,38px) 0;font-weight:900;font-size:min(calc(var(--w)*1vw),30svh);line-height:.86;letter-spacing:-.055em;white-space:nowrap;overflow:clip;font-variant-numeric:tabular-nums}
-.detail{justify-self:end;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;width:min(460px,50vw - 35svh);padding:0 clamp(18px,3.4vw,48px) clamp(26px,6svh,56px) 0}
+.detail{justify-self:end;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;width:min(460px,50vw - 35svh);padding:0 clamp(18px,3.4vw,48px) calc(clamp(26px,6svh,56px) + var(--bar)) 0}
 .detail p{text-wrap:pretty}
 .links{display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:600}
 .links a{padding:8px 0}
@@ -46,10 +51,11 @@ button:disabled{background:#555;cursor:default}
   nav{gap:0 18px;font-size:15px;padding-block:8px}
   section::after{height:56px}
   .word{padding-top:62px;font-size:min(calc(var(--w)*.96vw),27svh)}
-  .detail,.hero .detail{justify-self:start;width:100%;max-width:700px;padding:0 18px 20px clamp(18px,3.4vw,48px);gap:8px}
+  .detail,.hero .detail{justify-self:start;width:100%;max-width:700px;padding:0 18px calc(20px + var(--bar)) clamp(18px,3.4vw,48px);gap:8px}
   .hero .word{justify-content:flex-start;font-size:min(25vw,14.5svh);line-height:.84}
   .hero .word span:last-child{align-self:flex-start}
   button{padding:14px 20px;font-size:16px}
   .links a{padding:6px 0}
 }
 @media (max-width:480px){nav .me{display:none}nav{justify-content:space-between}}
+@media (pointer:coarse) and (max-aspect-ratio:1/1){section:not(.hero,.end){--lock:9svh}}
