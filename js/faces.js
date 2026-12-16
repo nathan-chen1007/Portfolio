@@ -113,7 +113,6 @@ const watopoly = () => face('#ffd500', (g) => {
 // Offline: one octave.
 const piano = () => face('#ffffff', (g) => {
   const w = N / 7;
-  g.fillStyle = '#0a3fd6'; g.fillRect(4 * w, 0, w, N);
   g.fillStyle = '#000';
   for (let i = 1; i < 7; i++) g.fillRect(i * w - 6, 0, 12, N);
   [1, 2, 4, 5, 6].forEach((i) => box(g, i * w - 68, -40, 136, 960, 22, '#000'));
