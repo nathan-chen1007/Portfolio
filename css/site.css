@@ -63,11 +63,10 @@ button:disabled{background:#555;cursor:default}
 }
 @media (max-width:480px){nav .me{display:none}nav{justify-content:space-between}}
 @media (pointer:coarse) and (max-aspect-ratio:1/1){section:not(.hero,.end){--lock:9svh}}
-/* Phones and tablets: the address bar changes the screen height, so each section's name and text are pinned to
-   the bottom of the screen instead of the top, as one block. The text sits 2 units above the bottom whether the
-   bar is showing or not, and rides the line between colours at that same distance when it lets go. The block's
-   size never depends on the bar, so nothing jumps when the bar moves. */
+/* Phones and tablets: laid out like desktop (name at the top, text at the bottom, held together while the
+   section locks), but each box is exactly as tall as the part of the page you can see right now. main.js keeps
+   --screen equal to that height as the browser bars slide in and out, so the text never hides under a bar and
+   never floats with a gap under it. */
 @media (pointer:coarse){
-  section:not(.hero,.end)>.word,section:not(.hero,.end)>.detail{align-self:end;top:auto;bottom:0;--bar:0px}
-  section:not(.hero,.end)>.word{padding-top:calc(62px + 100lvh - 100svh)}
+  section:not(.hero,.end)>.word,section:not(.hero,.end)>.detail{height:var(--screen,100svh);--bar:0px}
 }

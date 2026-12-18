@@ -59,6 +59,8 @@ if (cube) {
       });
     });
   };
+  const screen = () => document.documentElement.style.setProperty('--screen', innerHeight + 'px');
+  addEventListener('resize', screen); visualViewport?.addEventListener('resize', screen); screen();
   addEventListener('resize', measure); measure();
 
   // ----- The 5.56 second solve -----
