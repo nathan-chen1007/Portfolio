@@ -45,11 +45,13 @@ if (cube) {
   const measure = () => {
     // The canvas height ignores the phone's address bar, so the cube holds still when it slides away
     const vh = document.getElementById('cube').clientHeight;
+    const probe = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:absolute;top:0;height:100lvh;visibility:hidden' }));
+    const lvh = probe.offsetHeight; probe.remove();
     cube.resize(innerWidth, vh);
     let y = 0;
     sections.slice(0, 7).forEach((s, i) => {
       // The picture is whole from just before a section lines up until it starts to leave
-      const box = s.querySelector('.word').offsetHeight; // the pinned text box: lvh tall
+      const box = lvh; // a full screen with the address bar hidden: fixed, so the cube never jumps when the bar moves
       const leave = s.offsetTop + s.offsetHeight - box + 0.13 * vh, arrive = sections[i + 1].offsetTop - (i === 6 ? 0 : 0.13 * vh);
       line.filter((l) => l.stop === i).forEach((l) => {
         l.from = y;

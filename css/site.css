@@ -63,3 +63,11 @@ button:disabled{background:#555;cursor:default}
 }
 @media (max-width:480px){nav .me{display:none}nav{justify-content:space-between}}
 @media (pointer:coarse) and (max-aspect-ratio:1/1){section:not(.hero,.end){--lock:9svh}}
+/* Phones and tablets: the address bar changes the screen height, so each section's name and text are pinned to
+   the bottom of the screen instead of the top, as one block. The text sits 2 units above the bottom whether the
+   bar is showing or not, and rides the line between colours at that same distance when it lets go. The block's
+   size never depends on the bar, so nothing jumps when the bar moves. */
+@media (pointer:coarse){
+  section:not(.hero,.end)>.word,section:not(.hero,.end)>.detail{align-self:end;top:auto;bottom:0;--bar:0px}
+  section:not(.hero,.end)>.word{padding-top:calc(62px + 100lvh - 100svh)}
+}
