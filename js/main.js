@@ -49,7 +49,8 @@ if (cube) {
     let y = 0;
     sections.slice(0, 7).forEach((s, i) => {
       // The picture is whole from just before a section lines up until it starts to leave
-      const leave = s.offsetTop + s.offsetHeight - vh + 0.13 * vh, arrive = sections[i + 1].offsetTop - (i === 6 ? 0 : 0.13 * vh);
+      const box = s.querySelector('.word').offsetHeight; // the pinned text box: lvh tall
+      const leave = s.offsetTop + s.offsetHeight - box + 0.13 * vh, arrive = sections[i + 1].offsetTop - (i === 6 ? 0 : 0.13 * vh);
       line.filter((l) => l.stop === i).forEach((l) => {
         l.from = y;
         y = l.to = l.kind === 'read' ? leave : arrive;

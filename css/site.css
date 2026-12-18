@@ -17,13 +17,17 @@ nav .me{margin-right:auto;font-weight:700}
 
 /* Every section fills one screen. --lock is how much scroll it holds for once it lines up. */
 section{display:grid;grid-template-columns:minmax(0,1fr);height:calc(100lvh + var(--lock));--lock:13svh;background:var(--bg,#000)}
-/* Phones: svh is the screen with the address bar showing, lvh with it hidden, dvh whichever it is now.
-   Pinning for exactly one dvh makes the words let go just as the next colour arrives.
-   The --bar padding keeps the text from shifting when the bar slides away. */
-.word,.detail{position:sticky;top:0;height:100dvh;--bar:calc(100dvh - 100svh)}
+/* Phones: svh is the screen with the address bar showing, lvh with it hidden. Both are fixed sizes, so
+   nothing moves when the bar slides in or out (dvh, which changes with it, made the text jump).
+   The words are pinned in an lvh-tall box, so they let go when the next colour reaches the bottom of a
+   full screen. --bar lifts the text above the part of that box the address bar can cover. */
+.word,.detail{position:sticky;top:0;height:100lvh;--bar:calc(100lvh - 100svh)}
 .hero,.end{--lock:0svh}
 .hero{height:100svh}
 .hero>.word,.hero>.detail{position:relative;height:100svh;--bar:0px}
+/* The last section has nothing after it, so it can simply match the screen as it is now */
+.end{height:100dvh}
+.end>.word,.end>.detail{position:relative;height:100%;--bar:0px}
 section[data-ink=light]{color:var(--light)}
 section[data-ink=dark]{color:var(--dark)}
 .word,.detail,section::after{grid-area:1/1}
